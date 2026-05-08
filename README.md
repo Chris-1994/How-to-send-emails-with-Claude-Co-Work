@@ -17,24 +17,33 @@ Send emails from Gmail through Claude. Local Python MCP server, OAuth via Google
 
 ### 2. Drop the JSON into this folder
 
-Rename the downloaded file to `credentials.json` and put it next to `server.py`:
+Just **drag `client_secret_xxxx.json` from your Downloads folder into `~/Desktop/Claude/gmail_mcp/`** in Finder, then rename it to `credentials.json`.
+
+(Or do it from the terminal if you prefer:)
 
 ```bash
 mv ~/Downloads/client_secret_*.json ~/Desktop/Claude/gmail_mcp/credentials.json
 ```
+
+> **Required filename:** `credentials.json`. The setup script won't find it under any other name.
 
 ### 3. Run the installer
 
 ```bash
 cd ~/Desktop/Claude/gmail_mcp
 bash setup.sh
+source .venv/bin/activate
+python server.py --auth-only
+# (browser opens, click through, approve scopes)
 ```
 
-This creates the venv, installs dependencies, runs the OAuth consent flow (a browser will pop up), and adds the server to Claude Desktop's config.
+`setup.sh` creates the venv, installs dependencies, kicks off OAuth, and wires the server into Claude Desktop's config. The follow-up `python server.py --auth-only` is a safety net — if anything went sideways during the consent flow (browser closed early, stale token from a previous run, etc.) this re-runs it cleanly.
 
 ### 4. Restart Claude Desktop
 
-Cmd-Q (full quit, not just close), then reopen. Ask: *"What's my Gmail address?"* — Claude will call `whoami` and confirm everything is wired up.
+Cmd-Q Claude Desktop (full quit, not just close the window) and reopen.
+
+Ask in a fresh conversation: *"What's my Gmail address?"* — Claude will call `whoami` and confirm everything is wired up.
 
 ---
 
